@@ -1,0 +1,17 @@
+[build-system]
+requires = ["poetry-core>=2.0"]
+build-backend = "poetry.core.masonry.api"
+
+[project]
+name = "mosaic-gen"
+version = "0.1.0"
+description = "Mosaic (Shikaku) board generation for Mindtraining"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = []
+
+[project.urls]
+Repository = "https://github.com/Mind-Training/mosaic-gen"
+
+[tool.poetry]
+packages = [{ include = "mosaic_gen", from = "src" }]
