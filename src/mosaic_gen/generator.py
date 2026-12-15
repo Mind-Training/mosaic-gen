@@ -283,15 +283,24 @@ def generate_mosaic_board(
     *,
     seed: int | None = None,
     rng: random.Random | None = None,
+    difficulty: int | None = None,
 ) -> dict:
     """Generate a uniquely solvable board.
 
     Returns ``{"rows", "cols", "clues", "solution", "placedRegions"}``. Pass
     ``seed`` (or an ``rng``) for a reproducible board; ``rng`` wins when both are
-    given. Raises ``MosaicGenerationError`` for invalid arguments or when no
-    unique board is found within the attempt limits.
+    given. ``difficulty`` (0, 1 or 2, see ``rate_difficulty``) asks for a board
+    rated exactly that level; leave it ``None`` for an unrated random board.
+    Raises ``MosaicGenerationError`` for invalid arguments or when no unique
+    board is found within the attempt limits.
     """
     spec = _validate_spec(rows, cols, max_piece_size)
     generator = rng if rng is not None else random.Random(seed)
-    clues, solution = generate_board(spec, generator)
+    if difficulty is None:
+        clues, solution = generate_board(spec, generator)
+    else:
+        # Imported here because the leveling module itself builds on this one.
+        from .leveling import generate_board_at_level
+
+        clues, solution = generate_board_at_level(spec, generator, difficulty)
     return serialize_mosaic_board(spec, clues, solution)
