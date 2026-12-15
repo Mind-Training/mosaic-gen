@@ -1,3 +1,4 @@
+from .difficulty import DIFFICULTY_LEVELS, rate_difficulty
 from .generator import (
     BOARD_ATTEMPTS,
     DEFAULT_COLS,
@@ -15,12 +16,14 @@ from .generator import (
     generate_partition,
     serialize_mosaic_board,
 )
+from .leveling import generate_board_at_level
 
 __all__ = [
     "BOARD_ATTEMPTS",
     "DEFAULT_COLS",
     "DEFAULT_MAX_PIECE_SIZE",
     "DEFAULT_ROWS",
+    "DIFFICULTY_LEVELS",
     "MAX_DIMENSION",
     "MIN_DIMENSION",
     "MIN_PIECE_SIZE",
@@ -29,7 +32,9 @@ __all__ = [
     "MosaicGenerationError",
     "count_solutions",
     "generate_board",
+    "generate_board_at_level",
     "generate_mosaic_board",
     "generate_partition",
+    "rate_difficulty",
     "serialize_mosaic_board",
 ]
